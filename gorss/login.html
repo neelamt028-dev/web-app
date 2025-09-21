@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Gaharwar Group</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to right, #0d1b2a, #fcd1d1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+      }
+
+      .login-container {
+        background: rgba(10, 17, 40, 0.9);
+        padding: 40px 50px;
+        border-radius: 20px;
+        box-shadow: 0 12px 30px rgba(255, 204, 213, 0.4);
+        text-align: center;
+        width: 350px;
+      }
+
+      .login-container h2 {
+        margin-bottom: 30px;
+        color: #ffccd5;
+        font-size: 2.5rem;
+        text-shadow: 2px 2px #0d1b2a;
+      }
+
+      .login-container input {
+        width: 100%;
+        padding: 12px 15px;
+        margin: 10px 0;
+        border-radius: 10px;
+        border: none;
+        font-size: 1rem;
+      }
+
+      .login-container button {
+        background: #ffccd5;
+        color: #0d1b2a;
+        border: none;
+        padding: 12px 30px;
+        margin-top: 20px;
+        font-size: 1rem;
+        font-weight: bold;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .login-container button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 20px rgba(255, 204, 213, 0.5);
+      }
+
+      .login-container p {
+        margin-top: 15px;
+        font-size: 0.95rem;
+      }
+
+      .login-container a {
+        color: #ffccd5;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .login-container a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <input
+          type="text"
+          id="loginInput"
+          placeholder="Email or MobileNumber"
+          required
+        />
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Password"
+          required
+        />
+        <p><a href="resetpassword.html">Forgot Password?</a></p>
+        <button type="submit">Sign In</button>
+      </form>
+      <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+    </div>
+
+    <script>
+      document.getElementById("loginForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        let email = document.getElementById("loginInput").value;
+        let password = document.getElementById("loginPassword").value;
+
+        try {
+          const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ email, password })
+          });
+
+          const data = await response.json();
+
+          if (data.success) {
+            alert(`Welcome, ${data.user.fullname}!`);
+            localStorage.setItem("loggedInUser", data.user.fullname);
+            localStorage.setItem("userEmail", data.user.email);
+            
+            // Use dynamic redirect based on user's application status
+            const redirectTo = data.redirect_to || "welcome.html";
+            window.location.href = redirectTo;
+          } else {
+            alert(data.error || "Login failed");
+          }
+        } catch (error) {
+          alert("Network error. Please try again.");
+          console.error('Login error:', error);
+        }
+      });
+    </script>
+  </body>
+</html>

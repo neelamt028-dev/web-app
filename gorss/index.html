@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GORSS</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to right, #0d1b2a, #fcd1d1);
+        color: white;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #0a1128;
+        padding: 15px 40px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .founder-top {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #ffe6eb;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 8px 16px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      nav .nav-buttons {
+        display: flex;
+        gap: 20px;
+      }
+
+      nav .nav-buttons button {
+        background: #ffccd5;
+        border: none;
+        padding: 10px 25px;
+        font-size: 1rem;
+        border-radius: 10px;
+        cursor: pointer;
+        color: #0d1b2a;
+        font-weight: 600;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      nav .nav-buttons button:hover {
+        transform: scale(1.08);
+        box-shadow: 0 10px 20px rgba(255, 204, 213, 0.6);
+      }
+
+      .hero {
+        text-align: center;
+        padding: 80px 20px 40px;
+      }
+
+      .hero h1 {
+        font-size: 4.5rem;
+        color: #ffffff;
+        text-shadow: 3px 3px #ffb6c1;
+        margin-bottom: 15px;
+        animation: fadeIn 2s ease-in-out;
+        font-weight: 700;
+        letter-spacing: 2px;
+      }
+
+      .hero p {
+        font-size: 1.7rem;
+        color: #ffe6eb;
+        font-style: italic;
+        margin-bottom: 40px;
+      }
+
+      .buttons {
+        margin-top: 25px;
+      }
+
+      .buttons button {
+        background: #ffccd5;
+        border: none;
+        padding: 15px 40px;
+        font-size: 1.1rem;
+        border-radius: 12px;
+        margin: 10px;
+        cursor: pointer;
+        color: #0d1b2a;
+        font-weight: 600;
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+
+      .buttons button:hover {
+        transform: scale(1.08);
+        box-shadow: 0 12px 25px rgba(255, 204, 213, 0.6);
+      }
+
+      .auth-options {
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .google-btn {
+        background: #ffccd5;
+        color: #0d1b2a;
+        font-weight: 600;
+        padding: 12px 30px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background 0.3s, transform 0.3s;
+        box-shadow: 0 4px 10px rgba(255, 204, 213, 0.4);
+      }
+
+      .google-btn:hover {
+        background: #ffc0cb;
+        transform: scale(1.05);
+      }
+
+      .facebook-btn {
+        background: #ffccd5;
+        color: #0d1b2a;
+        font-weight: 600;
+        padding: 12px 30px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background 0.3s, transform 0.3s;
+        box-shadow: 0 4px 10px rgba(255, 204, 213, 0.4);
+      }
+
+      .facebook-btn:hover {
+        background: #ffc0cb;
+        transform: scale(1.05);
+      }
+
+      .founder {
+        position: fixed;
+        bottom: 10px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #ffe6eb;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .services {
+        padding: 60px 20px;
+        text-align: center;
+        background-color: rgba(0, 0, 0, 0.2);
+      }
+
+      .services h2 {
+        font-size: 2.8rem;
+        margin-bottom: 40px;
+        color: #fff;
+        text-shadow: 2px 2px #ffccd5;
+      }
+
+      .service-cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+      }
+
+      .service-card {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 30px;
+        width: 280px;
+        text-align: center;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .service-icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        color: #ffccd5;
+      }
+
+      .service-title {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: #fff;
+      }
+
+      .service-description {
+        font-size: 1rem;
+        color: #ffe6eb;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="founder-top">RAGHAVENDRA SINGH, Founder and Director</div>
+      <div class="nav-buttons">
+  <button onclick="location.href='index.html'">Home</button>
+  <button onclick="location.href='home/aboutus.html'">About Us</button>
+  <button onclick="location.href='home/fields.html'">Fields</button>
+  <button onclick="location.href='#'">Gallery</button>
+  <button onclick="location.href='#'">Review</button>
+  <button onclick="location.href='home/contactus.html'">Contact</button>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <h1>GORSS</h1>
+      <p>Professional, Trusted, and Reliable Group</p>
+      <div class="buttons">
+        <button id="loginBtn" onclick="window.location.href='login.html'">
+          Login
+        </button>
+        <button id="signupBtn" onclick="window.location.href='signup.html'">
+          Sign Up
+        </button>
+        <button id="logoutBtn" style="display: none" onclick="logout()">
+          Logout
+        </button>
+      </div>
+
+      <!-- Centered and Colored Login Options -->
+      <!-- Removed Google login button -->
+      <div
+        id="welcomeUser"
+        style="margin-top: 30px; font-size: 1.3rem; color: #ffccd5"
+      ></div>
+    </div>
+  </body>
+  <script>
+    function updateAuthUI() {
+      const user = localStorage.getItem("loggedInUser");
+      const loginBtn = document.getElementById("loginBtn");
+      const signupBtn = document.getElementById("signupBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const welcomeUser = document.getElementById("welcomeUser");
+      if (user) {
+        loginBtn.style.display = "none";
+        signupBtn.style.display = "none";
+        logoutBtn.style.display = "inline-block";
+        welcomeUser.textContent = `Welcome, ${user}!`;
+      } else {
+        loginBtn.style.display = "inline-block";
+        signupBtn.style.display = "inline-block";
+        logoutBtn.style.display = "none";
+        welcomeUser.textContent = "";
+      }
+    }
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      updateAuthUI();
+    }
+    window.onload = updateAuthUI;
+  </script>
+</html>

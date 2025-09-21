@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Step Application Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;700&display=swap" rel="stylesheet">
+    <!-- SweetAlert2 for beautiful popups -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        /*
+        * The following CSS ensures the app is fully responsive.
+        * It uses a combination of flexbox, media queries, and fluid units.
+        */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #0d1b2a, #fcd1d1);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            padding: 1rem;
+            box-sizing: border-box;
+        }
+
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+            /* Responsive padding */
+            padding: 20px;
+        }
+
+        /* Adjust padding on larger screens */
+        @media (min-width: 480px) {
+            .form-container {
+                padding: 30px 40px;
+            }
+        }
+        
+        /* Responsive titles for both question and summary pages */
+        .question-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+            text-align: center;
+            font-weight: 400;
+        }
+        @media (min-width: 600px) {
+            .question-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Use clamp to create a fluid, responsive font size */
+        .summary-title {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 30px;
+            text-align: center;
+            width: 100%;
+            /* Fix for title overflow */
+            max-width: 90%; 
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .highlight {
+            background-color: #ffcad4;
+            color: #2c3e50;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #ffcad4;
+            font-size: 1rem;
+            color: #2c3e50;
+            background-color: #fff;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #f9b5c1;
+            box-shadow: 0 0 8px rgba(255, 202, 212, 0.5);
+        }
+
+        .form-button {
+            margin-top: 25px;
+            padding: 12px 30px;
+            background-color: #ffcad4;
+            color: #2c3e50;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-button:hover {
+            background-color: #f9b5c1;
+            transform: translateY(-3px);
+        }
+
+        #prev-btn {
+            background-color: transparent;
+            color: #ffcad4;
+            border: 2px solid #ffcad4;
+            box-shadow: none;
+        }
+
+        #prev-btn:hover {
+            background-color: #ffcad4;
+            color: #2c3e50;
+        }
+        
+        .form-option-label {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 20px;
+            width: 100%;
+            max-width: 300px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+        }
+
+        .form-option-label:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .form-option-input {
+            margin-right: 15px;
+        }
+        
+        #photo-upload-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            border: 2px dashed rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #photo-upload-label:hover {
+            border-color: #ffcad4;
+        }
+        
+        #photo-upload {
+            display: none;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+            /* Removed fixed height and overflow to allow for single-page scrolling */
+            /* padding-right: 15px; Removed unnecessary padding */
+            /* Added top and bottom margins for better spacing */
+            margin-top: 30px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        .form-summary-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            min-width: 200px;
+        }
+        
+        /* Two-column layout on tablets and small desktops */
+        @media (min-width: 601px) and (max-width: 991px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Three-column layout on large screens */
+        @media (min-width: 992px) {
+            .summary-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Ensure each item takes full width on mobile */
+        @media (max-width: 600px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="form-container" class="form-container">
+        <!-- Progress indicator -->
+        <div class="mb-6 text-center">
+            <span id="progress-indicator" class="text-sm text-gray-300 font-medium"></span>
+        </div>
+
+        <!-- Question content area -->
+        <div id="question-area" class="transition-all duration-300 ease-in-out min-h-[250px] flex flex-col justify-center text-white">
+            <!-- Questions will be rendered here dynamically -->
+        </div>
+
+        <!-- Navigation buttons -->
+        <div id="nav-buttons" style="margin-top: 25px; display: flex; justify-content: space-between; width: 100%;">
+            <button id="prev-btn" class="form-button hidden">
+                Previous
+            </button>
+            <button id="next-btn" class="form-button">
+                Next
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Global state to store form data
+        let formData = {};
+        // Array of questions, each as an object
+        const questions = [{
+            id: 'photo',
+            label: 'What\'s your photo?',
+            type: 'photo'
+        }, {
+            id: 'fullName',
+            label: 'What\'s your <strong>Full Name</strong> as per the Aadhar card?',
+            type: 'text',
+            placeholder: 'Enter full name here'
+        }, {
+            id: 'dob',
+            label: 'What\'s your <strong>Date of Birth</strong>?',
+            type: 'date'
+        }, {
+            id: 'nationality',
+            label: 'What\'s your <strong>Nationality</strong>?',
+            type: 'radio',
+            options: ['Indian', 'Nepali']
+        }, {
+            id: 'mobileNumber',
+            label: 'What\'s your <strong>Mobile number</strong>?',
+            type: 'tel',
+            placeholder: 'e.g., 9876543210'
+        }, {
+            id: 'gender',
+            label: 'What\'s your <strong>Gender</strong>?',
+            type: 'radio',
+            options: ['Male', 'Female']
+        }, {
+            id: 'address',
+            label: 'What\'s your <strong>Current Address</strong>?',
+            type: 'address_and_pin'
+        }, {
+            id: 'fatherName',
+            label: 'What\'s your <strong>Father’s name</strong>?',
+            type: 'text',
+            placeholder: 'e.g., David Doe'
+        }, {
+            id: 'motherName',
+            label: 'What\'s your <strong>Mother’s name</strong>?',
+            type: 'text',
+            placeholder: 'e.g., Jane Doe'
+        }, {
+            id: 'class10',
+            label: 'Have you qualified for <strong>Class 10th</strong>?',
+            type: 'radio',
+            options: ['Yes', 'No']
+        }, {
+            id: 'class12',
+            label: 'Have you qualified for <strong>Class 12th</strong>?',
+            type: 'radio',
+            options: ['Yes', 'No']
+        }, {
+            id: 'degreeDiploma',
+            label: 'Do you have a <strong>Degree or Diploma</strong>?',
+            type: 'radio',
+            options: ['Yes', 'No']
+        }, {
+            id: 'englishProficiency',
+            label: 'Do you have <strong>English proficiency</strong>?',
+            type: 'radio',
+            options: ['Yes', 'No'],
+            subQuestion: {
+                id: 'englishLevel',
+                label: 'How would you rate your proficiency?',
+                type: 'radio',
+                options: ['Little bit', 'Better']
+            }
+        }, {
+            id: 'workExperience',
+            label: 'Do you have any <strong>Work experience</strong>?',
+            type: 'radio',
+            options: ['Yes', 'No'],
+            subQuestion: {
+                id: 'workExperienceYears',
+                label: 'How many years of work experience?',
+                type: 'number',
+                placeholder: 'e.g., 5'
+            }
+        }, {
+            id: 'jobField',
+            label: 'What are your desired <strong>job fields</strong>?',
+            type: 'checkbox',
+            options: ['Security', 'Bouncer', 'Retail', 'Hospitality', 'IT']
+        }];
+
+        // DOM elements
+        const formContainer = document.getElementById('form-container');
+        const questionArea = document.getElementById('question-area');
+        const progressIndicator = document.getElementById('progress-indicator');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        let summaryContainer = null;
+
+        // Current step index
+        let currentStep = 0;
+
+        // Function to update the progress indicator
+        const updateProgress = () => {
+            const totalQuestions = questions.length;
+            progressIndicator.textContent = `Question ${currentStep + 1} of ${totalQuestions}`;
+        };
+
+        const calculateAge = () => {
+            const dob = document.getElementById('dob-input').value;
+            const ageDisplay = document.getElementById('age-display');
+            if (dob && ageDisplay) {
+                const today = new Date();
+                const birthDate = new Date(dob);
+                let age = today.getFullYear() - birthDate.getFullYear();
+                const m = today.getMonth() - birthDate.getMonth();
+                if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                    age--;
+                }
+                ageDisplay.textContent = `Age: ${age} years`;
+            } else if (ageDisplay) {
+                ageDisplay.textContent = '';
+            }
+        };
+
+        // Function to render the current question
+        const renderQuestion = () => {
+            const question = questions[currentStep];
+            if (!question) {
+                renderSummary();
+                return;
+            }
+            
+            questionArea.innerHTML = '';
+            updateProgress();
+
+            let htmlContent = '';
+            htmlContent += `<h3 class="question-title">${question.label}</h3>`;
+
+            if (question.type === 'photo') {
+                htmlContent += `
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                        <label id="photo-upload-label" for="photo-upload">
+                            <svg style="width: 40px; height: 40px; color: rgba(255, 255, 255, 0.5);" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L15 16m-2-2l1.5-1.5a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span style="margin-top: 10px; font-size: 14px; color: rgba(255, 255, 255, 0.7); font-weight: 500;">Click to upload photo</span>
+                            <input type="file" id="photo-upload" accept="image/*" style="display: none;">
+                        </label>
+                        <div id="photo-preview-container" style="margin-top: 20px; display: none;">
+                            <img id="photo-preview" src="" alt="Photo Preview" style="width: 128px; height: 128px; object-fit: cover; border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.2); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);">
+                        </div>
+                    </div>
+                `;
+            } else if (question.type === 'text' || question.type === 'tel' || question.type === 'number') {
+                htmlContent += `
+                    <input type="${question.type}" id="${question.id}-input" class="form-input" placeholder="${question.placeholder || ''}">
+                `;
+            } else if (question.type === 'date') {
+                 htmlContent += `
+                    <input type="date" id="${question.id}-input" min="1960-01-01" max="${new Date().toISOString().split('T')[0]}" class="form-input">
+                    <span id="age-display" style="display: block; margin-top: 8px; font-size: 14px; color: rgba(255, 255, 255, 0.6);"></span>
+                 `;
+            } else if (question.type === 'address_and_pin') {
+                 htmlContent += `
+                    <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+                        <input type="text" id="fullAddress-input" class="form-input" style="margin-bottom: 20px;" placeholder="Enter full address">
+                        <span style="display: block; color: #fff; font-size: 1rem; font-weight: 600; margin-top: 10px;">PIN Code</span>
+                        <input type="number" id="pinCode-input" class="form-input" style="margin-top: 10px;" placeholder="Enter 6-digit PIN code">
+                    </div>
+                 `;
+            } else if (question.type === 'radio') {
+                htmlContent += `<div style="display: flex; flex-direction: column; align-items: center; width: 100%;">`;
+                question.options.forEach(option => {
+                    const isChecked = formData[question.id] === option;
+                    htmlContent += `
+                        <label class="form-option-label">
+                            <input type="radio" name="${question.id}" value="${option}" class="form-option-input" ${isChecked ? 'checked' : ''}>
+                            <span style="color: #fff; font-size: 18px;">${option}</span>
+                        </label>
+                    `;
+                });
+                htmlContent += `</div>`;
+                 if (question.subQuestion) {
+                    htmlContent += `<div id="${question.id}-sub-question-container" style="margin-top: 20px; width: 100%; display: flex; flex-direction: column; align-items: center;"></div>`;
+                }
+            } else if (question.type === 'checkbox') {
+                htmlContent += `<div style="display: flex; flex-direction: column; align-items: center; width: 100%;">`;
+                question.options.forEach(option => {
+                    const isChecked = formData[question.id] && formData[question.id].includes(option);
+                    htmlContent += `
+                        <label class="form-option-label">
+                            <input type="checkbox" name="${question.id}" value="${option}" class="form-option-input" ${isChecked ? 'checked' : ''}>
+                            <span style="color: #fff; font-size: 18px;">${option}</span>
+                        </label>
+                    `;
+                });
+                htmlContent += `</div>`;
+            }
+
+            questionArea.innerHTML = htmlContent;
+            
+            // Re-attach event listeners
+            attachEventListeners();
+            
+            // Update button visibility
+            prevBtn.style.display = currentStep === 0 ? 'none' : 'block';
+            nextBtn.textContent = currentStep === questions.length - 1 ? 'Review & Submit' : 'Next';
+        };
+
+        const attachEventListeners = () => {
+            const question = questions[currentStep];
+
+            if (question.type === 'photo') {
+                const photoUpload = document.getElementById('photo-upload');
+                const photoPreviewContainer = document.getElementById('photo-preview-container');
+                const photoPreview = document.getElementById('photo-preview');
+
+                if (formData.photo) {
+                    photoPreview.src = formData.photo;
+                    photoPreviewContainer.style.display = 'block';
+                }
+
+                photoUpload.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (event) => {
+                            formData.photo = event.target.result;
+                            photoPreview.src = event.target.result;
+                            photoPreviewContainer.style.display = 'block';
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            } else if (question.type === 'checkbox') {
+                 const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                 checkboxes.forEach(checkbox => {
+                     checkbox.addEventListener('change', (e) => {
+                         const value = e.target.value;
+                         formData[question.id] = formData[question.id] || [];
+                         if (e.target.checked) {
+                             if (!formData[question.id].includes(value)) {
+                                 formData[question.id].push(value);
+                             }
+                         } else {
+                             formData[question.id] = formData[question.id].filter(item => item !== value);
+                         }
+                     });
+                 });
+            } else if (question.type === 'radio') {
+                const radios = document.querySelectorAll(`input[name="${question.id}"]`);
+                radios.forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        formData[question.id] = e.target.value;
+                        if (question.subQuestion) {
+                            renderSubQuestion(question);
+                        }
+                    });
+                });
+                if (question.subQuestion && formData[question.id] === 'Yes') {
+                    renderSubQuestion(question);
+                }
+            } else if (question.type === 'address_and_pin') {
+                 const fullAddressInput = document.getElementById('fullAddress-input');
+                 const pinCodeInput = document.getElementById('pinCode-input');
+
+                 if (formData.address?.fullAddress) { fullAddressInput.value = formData.address.fullAddress; }
+                 if (formData.address?.pinCode) { pinCodeInput.value = formData.address.pinCode; }
+
+                 fullAddressInput.addEventListener('input', (e) => {
+                     formData.address = { ...formData.address, fullAddress: e.target.value };
+                 });
+                 pinCodeInput.addEventListener('input', (e) => {
+                     formData.address = { ...formData.address, pinCode: e.target.value };
+                 });
+            } else {
+                const input = document.getElementById(`${question.id}-input`);
+                if (input) {
+                    if (formData[question.id]) {
+                        input.value = formData[question.id];
+                    }
+                    input.addEventListener('input', (e) => {
+                         formData[question.id] = e.target.value;
+                    });
+                    if (question.type === 'date') {
+                        input.addEventListener('change', () => {
+                            formData[question.id] = input.value;
+                            calculateAge();
+                        });
+                        calculateAge();
+                    }
+                }
+            }
+        };
+
+        const renderSubQuestion = (parentQuestion) => {
+            const container = document.getElementById(`${parentQuestion.id}-sub-question-container`);
+            const subQuestion = parentQuestion.subQuestion;
+
+            if (formData[parentQuestion.id] === 'Yes') {
+                let subHtml = `<div style="margin-top: 25px; width: 100%; text-align: center;">`;
+                subHtml += `<h4 style="font-size: 16px; font-weight: 600; color: rgba(255, 255, 255, 0.8); margin-bottom: 15px;">${subQuestion.label}</h4>`;
+                
+                if (subQuestion.type === 'radio') {
+                    subHtml += `<div style="display: flex; flex-direction: column; align-items: center; width: 100%;">`;
+                    subQuestion.options.forEach(option => {
+                        const isChecked = formData[subQuestion.id] === option;
+                        subHtml += `
+                            <label class="form-option-label">
+                                <input type="radio" name="${subQuestion.id}" value="${option}" class="form-option-input" ${isChecked ? 'checked' : ''}>
+                                <span style="color: #fff; font-size: 18px;">${option}</span>
+                            </label>
+                        `;
+                    });
+                    subHtml += `</div>`;
+                } else if (subQuestion.type === 'number') {
+                     subHtml += `
+                        <input type="number" min="0" id="${subQuestion.id}-input" class="form-input" style="width: 100%; max-width: 300px;">
+                    `;
+                }
+                
+                subHtml += `</div>`;
+                container.innerHTML = subHtml;
+
+                // Attach listeners for sub-question
+                if (subQuestion.type === 'radio') {
+                    const radios = document.querySelectorAll(`input[name="${subQuestion.id}"]`);
+                    radios.forEach(radio => {
+                        radio.addEventListener('change', (e) => {
+                            formData[subQuestion.id] = e.target.value;
+                        });
+                    });
+                } else if (subQuestion.type === 'number') {
+                    const input = document.getElementById(`${subQuestion.id}-input`);
+                    input.value = formData[subQuestion.id] || '';
+                    input.addEventListener('input', (e) => {
+                         formData[subQuestion.id] = e.target.value;
+                    });
+                }
+
+            } else {
+                container.innerHTML = '';
+                delete formData[subQuestion.id];
+            }
+        };
+        
+        const validateStep = () => {
+            const question = questions[currentStep];
+            const value = formData[question.id];
+            
+            // Generic check for empty values
+            if (question.type !== 'checkbox' && question.type !== 'radio' && question.type !== 'address_and_pin' && (!value || value.trim() === '')) {
+                showError('This field cannot be empty.');
+                return false;
+            }
+            if (question.type === 'checkbox' && (!value || value.length === 0)) {
+                showError('Please select at least one option.');
+                return false;
+            }
+            if (question.type === 'radio' && !value) {
+                showError('Please select an option.');
+                return false;
+            }
+
+            // Specific validation rules based on question id
+            if (['fullName', 'fatherName'].includes(question.id)) {
+                if (value.length < 3) {
+                    showError('Please enter a name with at least 3 letters.');
+                    return false;
+                }
+                // Validation for a surname (checking for a space)
+                if (!value.trim().includes(' ')) {
+                    showError('Please include a surname in your name.');
+                    return false;
+                }
+                if (!/^[a-zA-Z\s]+$/.test(value)) {
+                    showError('Names should only contain letters and spaces.');
+                    return false;
+                }
+            } else if (question.id === 'mobileNumber') {
+                if (!/^\d{10}$/.test(value)) {
+                    showError('Please enter a valid 10-digit mobile number.');
+                    return false;
+                }
+            } else if (question.id === 'dob') {
+                if (!value) {
+                    showError('Please select your date of birth.');
+                    return false;
+                }
+                const dateParts = value.split('-');
+                const year = parseInt(dateParts[0], 10);
+                const month = parseInt(dateParts[1], 10);
+                const day = parseInt(dateParts[2], 10);
+                const currentYear = new Date().getFullYear();
+
+                if (year < 1960 || year > currentYear) {
+                    showError(`Please enter a year between 1960 and ${currentYear}.`);
+                    return false;
+                }
+                if (month < 1 || month > 12) {
+                    showError('Please enter a valid month (1-12).');
+                    return false;
+                }
+                if (day < 1 || day > 31) {
+                    showError('Please enter a valid day (1-31).');
+                    return false;
+                }
+            } else if (question.type === 'address_and_pin') {
+                 const fullAddress = formData.address?.fullAddress;
+                 const pinCode = formData.address?.pinCode;
+
+                 if (!fullAddress || fullAddress.trim() === '') {
+                     showError('Please enter your full address.');
+                     return false;
+                 }
+                 if (!pinCode || pinCode.trim() === '' || !/^\d{6}$/.test(pinCode)) {
+                     showError('Please enter a valid 6-digit PIN code.');
+                     return false;
+                 }
+            }
+
+            // Validate sub-question if it exists and "Yes" is selected
+            if (question.subQuestion && formData[question.id] === 'Yes') {
+                const subQuestionId = question.subQuestion.id;
+                const subValue = formData[subQuestionId];
+                if (!subValue) {
+                    showError(`Please fill in the ${question.subQuestion.label.toLowerCase().replace(/<[^>]*>?/gm, '')}.`);
+                    return false;
+                }
+                 // Added specific validation for the work experience years field
+                if (subQuestionId === 'workExperienceYears') {
+                    const years = parseInt(subValue, 10);
+                    if (isNaN(years) || years < 0) {
+                        showError('Please enter a valid number of years for your work experience (0 or greater).');
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        };
+
+        const showError = (message) => {
+            Swal.fire({
+                icon: 'error',
+                title: 'Oops...',
+                text: message,
+            });
+        };
+
+        const renderSummary = () => {
+            // Hide the main form container
+            formContainer.style.display = 'none';
+
+            // Calculate age and add to formData
+            const dob = formData.dob;
+            if (dob) {
+                const today = new Date();
+                const birthDate = new Date(dob);
+                let age = today.getFullYear() - birthDate.getFullYear();
+                const m = today.getMonth() - birthDate.getMonth();
+                if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                    age--;
+                }
+                formData.age = age + ' years';
+            }
+
+            // Create a new container for the summary
+            summaryContainer = document.createElement('div');
+            summaryContainer.id = 'summary-container';
+            summaryContainer.style.cssText = 'width: 100%; max-width: 900px; display: flex; flex-direction: column; align-items: center; padding: 1rem; box-sizing: border-box;';
+            document.body.appendChild(summaryContainer);
+
+            summaryContainer.innerHTML = `
+                <h3 class="summary-title">Profile</h3>
+                <div id="summary-grid" class="summary-grid" style="width: 100%;"></div>
+                <div id="final-buttons" style="margin-top: 25px; display: flex; justify-content: center; gap: 20px;">
+                    <button id="edit-btn" class="form-button" style="background-color: transparent; color: #ffcad4; border: 2px solid #ffcad4; box-shadow: none;">
+                        Edit Application
+                    </button>
+                    <button id="submit-btn" class="form-button">
+                        Submit Application
+                    </button>
+                </div>
+            `;
+            
+            const summaryGrid = document.getElementById('summary-grid');
+            
+            const allQuestions = questions.flatMap(q => {
+                const arr = [q];
+                if (q.subQuestion && formData[q.id] === 'Yes') {
+                    arr.push(q.subQuestion);
+                }
+                return arr;
+            });
+            
+            // Find the index of the date of birth question
+            const dobIndex = allQuestions.findIndex(q => q.id === 'dob');
+            // Insert the age object right after it
+            if (dobIndex !== -1) {
+                 allQuestions.splice(dobIndex + 1, 0, { id: 'age', label: 'Age' });
+            }
+            
+            // Loop through the ordered questions to render the summary
+            for (const question of allQuestions) {
+                const value = formData[question.id];
+                if (value === undefined) continue;
+                
+                const label = question.label.replace(/<[^>]*>?/gm, '');
+                
+                const summaryItem = document.createElement('div');
+                summaryItem.className = 'form-summary-item';
+                
+                let valueHtml = '';
+                if (question.id === 'photo') {
+                    valueHtml = `<img src="${value}" style="width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin-top: 10px;">`;
+                } else if (Array.isArray(value)) {
+                    // Correctly handle the array of job fields
+                    valueHtml = value.join(', ');
+                } else if (typeof value === 'object' && value !== null && (question.id === 'address')) {
+                    // Correctly handle the address object
+                    valueHtml = `Full Address: ${value.fullAddress}<br>PIN Code: ${value.pinCode}`;
+                } else {
+                    valueHtml = value;
+                }
+                
+                summaryItem.innerHTML = `
+                    <span style="display: block; color: rgba(255, 255, 255, 0.7); font-size: 14px; font-weight: 500; margin-bottom: 5px;">${label}</span>
+                    <span style="display: block; color: #fff; font-size: 18px; font-weight: 600;">${valueHtml}</span>
+                `;
+                summaryGrid.appendChild(summaryItem);
+            }
+
+            document.getElementById('edit-btn').addEventListener('click', () => {
+                currentStep = 0;
+                // Show the form container again and remove the summary container
+                formContainer.style.display = 'flex';
+                summaryContainer.remove();
+                summaryContainer = null;
+                renderQuestion();
+            });
+            
+            document.getElementById('submit-btn').addEventListener('click', async () => {
+                try {
+                    const response = await fetch('/api/applications/join', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Thanks from Gorss',
+                            text: 'Your application has been permanently saved.',
+                        }).then(() => {
+                            window.location.href = 'dashboardjoin.html';
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Submission Failed',
+                            text: result.error || 'Please try again later.',
+                        });
+                    }
+                } catch (error) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Network Error',
+                        text: 'Please check your connection and try again.',
+                    });
+                }
+            });
+        };
+        
+        // Navigation button listeners
+        nextBtn.addEventListener('click', () => {
+            if (currentStep === questions.length - 1) {
+                renderSummary();
+            } else if (validateStep()) {
+                currentStep++;
+                renderQuestion();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                renderQuestion();
+            }
+        });
+
+        // Check for existing application data on page load
+        const loadExistingApplication = async () => {
+            try {
+                const response = await fetch('/api/applications/join');
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.success && result.application) {
+                        const app = result.application;
+                        // Pre-populate form data
+                        formData = {
+                            photo: app.photo,
+                            fullName: app.full_name,
+                            dob: app.date_of_birth,
+                            nationality: app.nationality,
+                            mobileNumber: app.mobile_number,
+                            gender: app.gender,
+                            address: {
+                                fullAddress: app.full_address,
+                                pinCode: app.pin_code
+                            },
+                            fatherName: app.father_name,
+                            motherName: app.mother_name,
+                            class10: app.class_10_qualified,
+                            class12: app.class_12_qualified,
+                            degreeDiploma: app.degree_diploma,
+                            englishProficiency: app.english_proficiency,
+                            englishLevel: app.english_level,
+                            workExperience: app.work_experience,
+                            workExperienceYears: app.work_experience_years,
+                            jobField: app.job_fields || []
+                        };
+                    }
+                }
+            } catch (error) {
+                console.log('No existing application found');
+            }
+            renderQuestion();
+        };
+
+        loadExistingApplication();
+    </script>
+</body>
+</html>

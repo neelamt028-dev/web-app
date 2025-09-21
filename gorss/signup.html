@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up - Gaharwar Group</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #0d1b2a, #fcd1d1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+    .signup-container {
+      background: rgba(10, 17, 40, 0.92);
+      padding: 30px 70px;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(255, 204, 213, 0.35);
+      text-align: center;
+      width: 320px;
+    }
+    .signup-container h2 {
+      margin-bottom: 25px;
+      color: #ffccd5;
+      font-size: 2.2rem;
+      text-shadow: 1.5px 1.5px #0d1b2a;
+    }
+    .signup-container input {
+      width: 100%;
+      padding: 10px 14px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.95rem;
+    }
+    .signup-container button {
+      background: #ffccd5;
+      color: #0d1b2a;
+      border: none;
+      padding: 10px 24px;
+      margin-top: 18px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .signup-container button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(255, 204, 213, 0.5);
+    }
+    .signup-container p {
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+    .signup-container a {
+      color: #ffccd5;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .signup-container a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-container">
+    <h2>Create Account</h2>
+    <form id="signupForm">
+      <input type="text" id="fullname" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email Address" required />
+      <input type="tel" id="mobile" placeholder="Mobile Number" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+      <button type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+  </div>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      let fullname = document.getElementById("fullname").value;
+      let email = document.getElementById("email").value;
+      let mobile = document.getElementById("mobile").value;
+      let password = document.getElementById("password").value;
+      let confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match");
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ fullname, email, password })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          alert("Registration successful! You are now logged in.");
+          localStorage.setItem("loggedInUser", data.user.fullname);
+          localStorage.setItem("userEmail", data.user.email);
+          window.location.href = "welcome.html";
+        } else {
+          alert(data.error || "Registration failed");
+        }
+      } catch (error) {
+        alert("Network error. Please try again.");
+        console.error('Registration error:', error);
+      }
+    });
+  </script>
+
+</body>
+</html>

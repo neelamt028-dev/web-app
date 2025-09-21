@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GORSS | User Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #0d1b2a, #fcd1d1);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background-color: #0d1b2a;
+      color: #fcd1d1;
+      border-bottom: 2px solid #ccc;
+    }
+
+    .topbar .company-name {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .dashboard {
+      display: flex;
+      flex-grow: 1;
+      padding: 20px;
+      justify-content: space-between;
+      background: linear-gradient(to right, #0d1b2a, #fcd1d1);
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #0d1b2a;
+      color: white;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 30px;
+      color: #fcd1d1;
+      line-height: 1.4;
+    }
+
+    .sidebar button {
+      padding: 10px;
+      background-color: #fcd1d1;
+      color: #0d1b2a;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sidebar button:hover {
+      background-color: #ffffff;
+    }
+
+    .user-panel {
+      width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-left: auto;
+    }
+
+    .user-info {
+      background-color: linear-gradient(to right, #0d1b2a,#fcd1d1);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .user-info h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #0d1b2a;
+    }
+
+    .user-info p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .logout-btn {
+      margin-top: 10px;
+      padding: 12px 30px;
+      background-color: #0d1b2a;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    .logout-btn:active {
+      transform: translateY(4px) scale(0.98);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .notification-box {
+      background-color: linear-gradient(to right, #0d1b2a,#fcd1d1);
+      flex-grow: 1;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .notification-box h3 {
+      margin-bottom: 10px;
+      color: #0d1b2a;
+    }
+
+    .notification-box p {
+      color: #333;
+    }
+
+    .main-content {
+      flex-grow: 1;
+      background-color: linear-gradient(to right, #0d1b2a,#fcd1d1);
+      margin: 0 20px;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      background-color: #0d1b2a;
+      color: white;
+      text-align: center;
+      padding: 12px;
+      font-size: 14px;
+      border-top: 1px solid #222;
+    }
+
+    @media screen and (max-width: 768px) {
+      .dashboard {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <div class="topbar">
+    <div class="company-name">GORSS</div>
+  </div>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <button onclick="loadContent('Employee')">EMPLOYEE REQUEST</button>
+      <button onclick="loadContent('appointment')">APPOINTMENT</button>
+      <button onclick="loadContent('confirmation')">CONFORMATION</button>
+      <button onclick="loadContent('payment')">PAYMENT</button>
+      <button onclick="loadContent('contact')">CONTACT US</button>
+      <button onclick="loadContent('feedback')">FEEDBACK</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="main-content">
+  <h2>Welcome to the Dashboard</h2>
+  <p>Select an option from the left to get started.</p>
+  <div id="application-summary" style="display:none;"></div>
+    </div>
+
+    <!-- User Panel -->
+    <div class="user-panel">
+      <div class="user-info">
+        <h3>USER NAME</h3>
+        <p>GORSS ID: XXXXX</p>
+        <p>+91 XXXXXXXXXX</p>
+        <button class="logout-btn">Log Out</button>
+      </div>
+
+      <div class="notification-box">
+        <h3>NOTIFICATION</h3>
+        <p>No new notifications.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Group of Rajputana Security Services. All rights reserved. <br />
+    Unauthorized copying, reproduction, or distribution is strictly prohibited.
+  </footer>
+
+  <!-- JavaScript for dynamic content -->
+  <script>
+
+    // Update user panel with join application info and GORSS ID
+    async function updateUserPanel() {
+      try {
+        const response = await fetch('/api/applications/join');
+        const data = await response.json();
+        if (data.success && data.application) {
+          const app = data.application;
+          const userNameElem = document.querySelector('.user-info h3');
+          const gorssIdElem = document.querySelector('.user-info p:nth-child(2)');
+          const phoneElem = document.querySelector('.user-info p:nth-child(3)');
+          if (userNameElem) userNameElem.textContent = app.full_name || 'USER NAME';
+          if (phoneElem) phoneElem.textContent = `+91 ${app.mobile_number || 'XXXXXXXXXX'}`;
+          // Generate GORSS ID: 1920 + first name + last 4 digits of mobile
+          let gorssId = 'GORSS ID: XXXXX';
+          if (app.full_name && app.mobile_number) {
+            const firstName = app.full_name.trim().split(' ')[0];
+            const digits = app.mobile_number.replace(/\D/g, '');
+            const last4 = digits.slice(-4);
+            gorssId = `GORSS ID: 1920${firstName}${last4}`;
+          }
+          if (gorssIdElem) gorssIdElem.textContent = gorssId;
+        }
+      } catch (e) {
+        // Ignore errors, keep defaults
+      }
+    }
+
+    updateUserPanel();
+
+    async function loadContent(section) {
+      const mainContent = document.getElementById('main-content');
+  if (section === 'Employee') {
+        mainContent.innerHTML = '<h2>Application Summary</h2><div id="application-summary">Loading...</div>';
+        try {
+          const response = await fetch('/api/applications/join');
+          const data = await response.json();
+          const summaryDiv = document.getElementById('application-summary');
+          if (data.success && data.application) {
+            const app = data.application;
+            let html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px;">';
+            if (app.photo) html += `<div><img src="${app.photo}" alt="Photo" style="width:96px;height:96px;border-radius:50%;object-fit:cover;"></div>`;
+            html += `<div><b>Full Name:</b> ${app.full_name}</div>`;
+            html += `<div><b>Date of Birth:</b> ${app.date_of_birth}</div>`;
+            html += `<div><b>Nationality:</b> ${app.nationality}</div>`;
+            html += `<div><b>Mobile Number:</b> ${app.mobile_number}</div>`;
+            html += `<div><b>Gender:</b> ${app.gender}</div>`;
+            html += `<div><b>Address:</b> ${app.full_address}</div>`;
+            html += `<div><b>PIN Code:</b> ${app.pin_code}</div>`;
+            html += `<div><b>Father's Name:</b> ${app.father_name}</div>`;
+            html += `<div><b>Mother's Name:</b> ${app.mother_name}</div>`;
+            html += `<div><b>Class 10 Qualified:</b> ${app.class_10_qualified}</div>`;
+            html += `<div><b>Class 12 Qualified:</b> ${app.class_12_qualified}</div>`;
+            html += `<div><b>Degree/Diploma:</b> ${app.degree_diploma}</div>`;
+            html += `<div><b>English Proficiency:</b> ${app.english_proficiency}</div>`;
+            if (app.english_proficiency === 'Yes') html += `<div><b>English Level:</b> ${app.english_level}</div>`;
+            html += `<div><b>Work Experience:</b> ${app.work_experience}</div>`;
+            if (app.work_experience === 'Yes') html += `<div><b>Work Experience Years:</b> ${app.work_experience_years}</div>`;
+            html += `<div><b>Job Fields:</b> ${(app.job_fields||[]).join(', ')}</div>`;
+            html += `<div><b>Status:</b> ${app.status}</div>`;
+            html += '</div>';
+            summaryDiv.innerHTML = html;
+          } else {
+            summaryDiv.innerHTML = '<p>No application found. Please submit your application in the Join section.</p>';
+          }
+        } catch (e) {
+          document.getElementById('application-summary').innerHTML = '<p>Error loading application.</p>';
+        }
+      } else if (section === 'feedback') {
+        mainContent.innerHTML = `
+          <h2>Feedback</h2>
+          <form id="feedback-form" style="max-width:400px;margin-top:20px;display:flex;flex-direction:column;gap:16px;">
+            <label>Rate Us:</label>
+            <div id="star-rating" style="font-size:2rem; color:#ffccd5; display:flex; gap:4px; cursor:pointer;">
+              <span data-star="1">&#9734;</span>
+              <span data-star="2">&#9734;</span>
+              <span data-star="3">&#9734;</span>
+              <span data-star="4">&#9734;</span>
+              <span data-star="5">&#9734;</span>
+            </div>
+            <input type="hidden" id="star-value" value="0">
+            <label for="feedback-text">Your Feedback:</label>
+            <textarea id="feedback-text" rows="5" style="padding:10px;border-radius:8px;border:1px solid #ccc;"></textarea>
+            <button type="submit" style="background:#ffccd5;color:#0d1b2a;padding:10px 0;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">Submit Feedback</button>
+            <div id="feedback-message" style="margin-top:10px;color:green;"></div>
+          </form>
+        `;
+        // Star rating logic
+        const stars = document.querySelectorAll('#star-rating span');
+        const starValue = document.getElementById('star-value');
+        stars.forEach(star => {
+          star.addEventListener('mouseenter', function() {
+            const val = parseInt(this.getAttribute('data-star'));
+            stars.forEach((s, i) => {
+              s.innerHTML = i < val ? '&#9733;' : '&#9734;';
+            });
+          });
+          star.addEventListener('mouseleave', function() {
+            const selected = parseInt(starValue.value);
+            stars.forEach((s, i) => {
+              s.innerHTML = i < selected ? '&#9733;' : '&#9734;';
+            });
+          });
+          star.addEventListener('click', function() {
+            const val = parseInt(this.getAttribute('data-star'));
+            starValue.value = val;
+            stars.forEach((s, i) => {
+              s.innerHTML = i < val ? '&#9733;' : '&#9734;';
+            });
+          });
+        });
+        // Feedback form logic
+        const form = document.getElementById('feedback-form');
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const feedback = document.getElementById('feedback-text').value.trim();
+          const starsGiven = parseInt(document.getElementById('star-value').value);
+          const msg = document.getElementById('feedback-message');
+          if (!starsGiven) {
+            msg.style.color = 'red';
+            msg.textContent = 'Please select a star rating.';
+            return;
+          }
+          if (!feedback) {
+            msg.style.color = 'red';
+            msg.textContent = 'Please enter your feedback.';
+            return;
+          }
+          // Here you would send feedback and stars to the server (not implemented)
+          msg.style.color = 'green';
+          msg.textContent = `Thank you for your feedback and ${starsGiven} star rating!`;
+          form.reset();
+          // Reset stars
+          stars.forEach(s => s.innerHTML = '&#9734;');
+          starValue.value = 0;
+        });
+      } else if (section === 'contact') {
+        mainContent.innerHTML = `
+          <h2>Contact Us</h2>
+          <form id="contact-form" style="max-width:400px;margin-top:20px;display:flex;flex-direction:column;gap:16px;">
+            <label for="contact-name">Name:</label>
+            <input id="contact-name" type="text" style="padding:10px;border-radius:8px;border:1px solid #ccc;">
+            <label for="contact-email">Email:</label>
+            <input id="contact-email" type="email" style="padding:10px;border-radius:8px;border:1px solid #ccc;">
+            <label for="contact-message">Message:</label>
+            <textarea id="contact-message" rows="5" style="padding:10px;border-radius:8px;border:1px solid #ccc;"></textarea>
+            <button type="submit" style="background:#ffccd5;color:#0d1b2a;padding:10px 0;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">Send Message</button>
+            <div id="contact-message-status" style="margin-top:10px;color:green;"></div>
+          </form>
+        `;
+        const form = document.getElementById('contact-form');
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const name = document.getElementById('contact-name').value.trim();
+          const email = document.getElementById('contact-email').value.trim();
+          const message = document.getElementById('contact-message').value.trim();
+          const status = document.getElementById('contact-message-status');
+          if (!name || !email || !message) {
+            status.style.color = 'red';
+            status.textContent = 'Please fill in all fields.';
+            return;
+          }
+          // Here you would send the contact message to the server (not implemented)
+          status.style.color = 'green';
+          status.textContent = 'Thank you for contacting us! We will get back to you soon.';
+          form.reset();
+        });
+      } else {
+        if (section === 'confirmation') {
+          mainContent.innerHTML = `<h2>Application Status</h2><div id="confirmation-status" style="margin-top:20px;"></div>`;
+          // Fetch and display application status
+          fetch('/api/applications/join')
+            .then(res => res.json())
+            .then(data => {
+              const statusDiv = document.getElementById('confirmation-status');
+              if (data.success && data.application) {
+                const app = data.application;
+                let statusText = '';
+                if (app.status === 'approved') statusText = '✅ Approved';
+                else if (app.status === 'declined') statusText = '❌ Declined';
+                else if (app.status === 'pending') statusText = '⏳ Pending';
+                else statusText = '📝 Submitted';
+                statusDiv.innerHTML = `<b>Status:</b> <span style="font-size:1.2em;">${statusText}</span><br><br><b>Last Updated:</b> ${app.updated_at ? new Date(app.updated_at).toLocaleString() : 'N/A'}`;
+              } else {
+                statusDiv.innerHTML = '<p>No application found.</p>';
+              }
+            })
+            .catch(() => {
+              const statusDiv = document.getElementById('confirmation-status');
+              statusDiv.innerHTML = '<p>Error loading status.</p>';
+            });
+        } else {
+          const content = {
+            appointment: "<h2>Appointment</h2><p>You can view and manage appointments here.</p>",
+            payment: "<h2>Payment</h2><p>Handle and view payment options and status here.</p>",
+            contact: "<h2>Contact Us</h2><p>Contact support or management.</p>",
+          };
+          mainContent.innerHTML = content[section] || '<h2>Welcome to the Dashboard</h2><p>Select an option from the left to get started.</p>';
+        }
+      }
+    }
+  </script>
+  <script>
+    // Log Out button functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      var logoutBtn = document.querySelector('.logout-btn');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function() {
+          // Remove login state and redirect to homepage
+          localStorage.removeItem('loggedInUser');
+          window.location.href = 'index.html';
+        });
+      }
+    });
+  </script>
+</body>
+</html>

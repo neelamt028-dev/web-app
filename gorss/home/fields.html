@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FIELDS</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #0d1b2a, #fcd1d1);
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 40px;
+      color: #ffffff;
+    }
+
+    .category-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .category {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      padding: 25px 20px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .category:hover {
+      transform: translateY(-5px);
+    }
+
+    .category h2 {
+      color: #ffccd5;
+      margin-bottom: 15px;
+      font-size: 1.5rem;
+    }
+
+    .services {
+      display: none;
+      margin-top: 15px;
+    }
+
+    .services div {
+      background: #ffccd5;
+      color: #0d1b2a;
+      margin: 6px 0;
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .category-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>FIELDS</h1>
+
+  <div class="category-container">
+
+    <div class="category" onclick="toggle('security')">
+      <h2>Security & Protection Services</h2>
+      <div class="services" id="security">
+        <div>Security Guard</div>
+        <div>Gunman</div>
+        <div>Bouncers</div>
+        <div>PSOs</div>
+        <div>CCTV Operators</div>
+      </div>
+    </div>
+
+    <div class="category" onclick="toggle('housekeeping')">
+      <h2>Housekeeping & Maintenance Staff</h2>
+      <div class="services" id="housekeeping">
+        <div>Housekeeping Boys</div>
+        <div>Office Cleaners</div>
+        <div>Pantry Boys</div>
+        <div>Washroom Attendants</div>
+        <div>Supervisors</div>
+      </div>
+    </div>
+
+    <div class="category" onclick="toggle('admin')">
+      <h2>Support & Admin Staff</h2>
+      <div class="services" id="admin">
+        <div>Peon / Office Boy</div>
+        <div>Receptionist</div>
+        <div>Data Entry Operators</div>
+        <div>Front Desk Executives</div>
+        <div>Lift Operators</div>
+      </div>
+    </div>
+
+    <div class="category" onclick="toggle('event')">
+      <h2>Event & Industrial Support Staff</h2>
+      <div class="services" id="event">
+        <div>Bouncers and Security Team</div>
+        <div>Ticketing Staff</div>
+        <div>Crowd Control Staff</div>
+        <div>Gate Management Staff</div>
+        <div>Parking Assistants</div>
+        <div>Loaders and Unloaders</div>
+        <div>Packers</div>
+        <div>Inventory Staff</div>
+        <div>Helpers</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function toggle(id) {
+      const all = document.querySelectorAll('.services');
+      all.forEach(section => {
+        if (section.id === id) {
+          section.style.display = section.style.display === 'block' ? 'none' : 'block';
+        } else {
+          section.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+  <div style="position:fixed;bottom:18px;right:24px;opacity:0.18;font-size:2.2rem;font-weight:900;pointer-events:none;z-index:9999;user-select:none;letter-spacing:2px;">GORSS</div>
+</html>
+
